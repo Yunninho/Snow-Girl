@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://dfte8lvk5iw6i"]
+
+[ext_resource type="Script" uid="uid://c6bn6oj0ebbnl" path="res://personagem.gd" id="1_74bqr"]
+[ext_resource type="Texture2D" uid="uid://bdemvqn0xfqn1" path="res://Assets/icon.svg" id="2_ruij7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_74bqr"]
+size = Vector2(127, 124)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ruij7"]
+size = Vector2(1145.5, 109)
+
+[node name="Main" type="Node2D" unique_id=1366914664]
+
+[node name="Personagem" type="CharacterBody2D" parent="." unique_id=1670867009]
+position = Vector2(69, 63)
+script = ExtResource("1_74bqr")
+
+[node name="Sprite" type="Sprite2D" parent="Personagem" unique_id=1434392329]
+texture = ExtResource("2_ruij7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Personagem" unique_id=1498773696]
+position = Vector2(-1.5, 0)
+shape = SubResource("RectangleShape2D_74bqr")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=753146704]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=239020500]
+position = Vector2(576.25, 590)
+shape = SubResource("RectangleShape2D_ruij7")
