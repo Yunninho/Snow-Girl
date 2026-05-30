@@ -1,13 +1,25 @@
-[gd_scene format=3 uid="uid://dfte8lvk5iw6i"]
+[gd_scene format=4 uid="uid://dfte8lvk5iw6i"]
 
 [ext_resource type="Script" uid="uid://c6bn6oj0ebbnl" path="res://personagem.gd" id="1_74bqr"]
-[ext_resource type="Texture2D" uid="uid://bdemvqn0xfqn1" path="res://Assets/icon.svg" id="2_ruij7"]
+[ext_resource type="Texture2D" uid="uid://53jxds01ywgp" path="res://Assets/snow-angel.png" id="2_74bqr"]
+[ext_resource type="Texture2D" uid="uid://c8o7ocjfv1bnm" path="res://Assets/Tile-set sqn.png" id="3_ruij7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_74bqr"]
-size = Vector2(127, 124)
+size = Vector2(10.5, 16)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ruij7"]
-size = Vector2(1145.5, 109)
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lb8y5"]
+texture = ExtResource("3_ruij7")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_ja1os"]
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_lb8y5")
 
 [node name="Main" type="Node2D" unique_id=1366914664]
 
@@ -16,14 +28,12 @@ position = Vector2(69, 63)
 script = ExtResource("1_74bqr")
 
 [node name="Sprite" type="Sprite2D" parent="Personagem" unique_id=1434392329]
-texture = ExtResource("2_ruij7")
+texture = ExtResource("2_74bqr")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Personagem" unique_id=1498773696]
-position = Vector2(-1.5, 0)
 shape = SubResource("RectangleShape2D_74bqr")
 
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=753146704]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=239020500]
-position = Vector2(576.25, 590)
-shape = SubResource("RectangleShape2D_ruij7")
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1582104889]
+tile_map_data = PackedByteArray("AAAAABMAAAAAAAAAAAADABMAAAAAAAAAAAAGABMAAAAAAAAAAAAKABMAAAAAAAAAAAANABMAAAAAAAAAAAABABMAAAABAAAAAAACABMAAAACAAAAAAAEABMAAAABAAAAAAAFABMAAAACAAAAAAAHABMAAAABAAAAAAAJABMAAAACAAAAAAAIABMAAAACAAAAAAALABMAAAABAAAAAAAMABMAAAACAAAAAAAOABMAAAAAAAAAAAAPABMAAAABAAAAAAAQABMAAAACAAAAAAARABMAAAABAAAAAAASABMAAAAAAAAAAAATABIAAAAAAAAAAAAUABEAAAAAAAAAAAAVABEAAAAAAAAAAAAWABEAAAAAAAAAAAAXABEAAAAAAAAAAAAYABEAAAAAAAAAAAAZABEAAAAAAAAAAAAaABEAAAAAAAAAAAAbABIAAAAAAAAAAAAcABMAAAAAAAAAAAAdABQAAAAAAAAAAAAeABUAAAAAAAAAAAAfABUAAAAAAAAAAAAgABUAAAAAAAAAAAAhABUAAAAAAAAAAAAiABUAAAAAAAAAAAAjABUAAAAAAAAAAAAkABQAAAAAAAAAAAAlABMAAAAAAAAAAAAmABMAAAAAAAAAAAAnABMAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_ja1os")
+collision_visibility_mode = 1
