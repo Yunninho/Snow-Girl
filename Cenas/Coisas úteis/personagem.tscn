@@ -1,10 +1,54 @@
 [gd_scene format=3 uid="uid://duira8sptuver"]
 
 [ext_resource type="Script" uid="uid://c6bn6oj0ebbnl" path="res://Cenas/Coisas úteis/personagem.gd" id="1_ns5cc"]
+[ext_resource type="Resource" uid="uid://cdxiexgmx3sla" path="res://stats.tres" id="2_1txip"]
 [ext_resource type="Texture2D" uid="uid://csfrd0ajgr6lj" path="res://Assets/cute girl-walk.png" id="2_ns5cc"]
+[ext_resource type="Texture2D" uid="uid://b5ro4p77fdamf" path="res://Assets/mad girl-walk.png" id="2_ojqd7"]
+[ext_resource type="Texture2D" uid="uid://b4imkvycchhis" path="res://Assets/mad girl attack-Sheet.png" id="3_1txip"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_74bqr"]
 size = Vector2(16.25, 30)
+
+[sub_resource type="Animation" id="Animation_fht7q"]
+resource_name = "Attack"
+length = 0.6
+step = 0.041666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("3_1txip")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Area2D/faca_box:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.10297519, 0.4020936),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, false, true]
+}
 
 [sub_resource type="Animation" id="Animation_214ja"]
 length = 0.6
@@ -19,6 +63,30 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [0, 1, 2, 3, 4, 5]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:texture")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_ojqd7")]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Area2D/faca_box:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
 }
 
 [sub_resource type="Animation" id="Animation_ns5cc"]
@@ -37,23 +105,72 @@ tracks/0/keys = {
 "update": 1,
 "values": [0, 1, 2, 3, 4]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:texture")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_ns5cc")]
+}
+
+[sub_resource type="Animation" id="Animation_1txip"]
+resource_name = "Walk_louca"
+length = 0.6
+step = 0.041666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_ojqd7")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_4ibc1"]
 _data = {
+&"Attack": SubResource("Animation_fht7q"),
 &"RESET": SubResource("Animation_214ja"),
-&"Walk": SubResource("Animation_ns5cc")
+&"Walk": SubResource("Animation_ns5cc"),
+&"Walk_louca": SubResource("Animation_1txip")
 }
 
-[node name="Personagem" type="CharacterBody2D" unique_id=4342517]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fht7q"]
+size = Vector2(7, 12)
+
+[node name="Personagem" type="CharacterBody2D" unique_id=4342517 groups=["Player"]]
+collision_layer = 2
+collision_mask = 2
 script = ExtResource("1_ns5cc")
+stats = ExtResource("2_1txip")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=927680227]
 position = Vector2(2, -1)
-texture = ExtResource("2_ns5cc")
+texture = ExtResource("2_ojqd7")
 hframes = 6
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1168655171]
-position = Vector2(1.875, -1)
+position = Vector2(0, -1)
 shape = SubResource("RectangleShape2D_74bqr")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1861903174]
@@ -63,3 +180,11 @@ rotation_smoothing_enabled = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=768929859]
 libraries/ = SubResource("AnimationLibrary_4ibc1")
+speed_scale = 1.5
+
+[node name="Area2D" type="Area2D" parent="." unique_id=2138000682]
+
+[node name="faca_box" type="CollisionShape2D" parent="Area2D" unique_id=1348691560]
+position = Vector2(12, 2)
+shape = SubResource("RectangleShape2D_fht7q")
+disabled = true

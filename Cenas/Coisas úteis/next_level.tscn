@@ -1,12 +1,16 @@
 [gd_scene format=3 uid="uid://dweiw2kf6vii3"]
 
 [ext_resource type="Script" uid="uid://d1qfuhpkwv3oe" path="res://Cenas/Coisas úteis/next_level.gd" id="1_ktnkh"]
+[ext_resource type="Resource" uid="uid://cdxiexgmx3sla" path="res://stats.tres" id="2_5gdeq"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_y4cxd"]
 size = Vector2(33, 172.5)
 
 [node name="Next Level" type="Area2D" unique_id=586759329]
+collision_layer = 7
+collision_mask = 7
 script = ExtResource("1_ktnkh")
+stats = ExtResource("2_5gdeq")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1589588703]
 position = Vector2(1, -1)
