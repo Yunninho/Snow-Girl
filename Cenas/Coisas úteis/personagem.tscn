@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://duira8sptuver"]
+
+[ext_resource type="Script" uid="uid://c6bn6oj0ebbnl" path="res://Cenas/Coisas úteis/personagem.gd" id="1_ns5cc"]
+[ext_resource type="Texture2D" uid="uid://csfrd0ajgr6lj" path="res://Assets/cute girl-walk.png" id="2_ns5cc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_74bqr"]
+size = Vector2(16.25, 30)
+
+[sub_resource type="Animation" id="Animation_214ja"]
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+
+[sub_resource type="Animation" id="Animation_ns5cc"]
+resource_name = "Attack"
+length = 0.75
+step = 0.041666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1502816, 0.30235225, 0.45263386, 0.59933734),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4ibc1"]
+_data = {
+&"RESET": SubResource("Animation_214ja"),
+&"Walk": SubResource("Animation_ns5cc")
+}
+
+[node name="Personagem" type="CharacterBody2D" unique_id=4342517]
+script = ExtResource("1_ns5cc")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=927680227]
+position = Vector2(2, -1)
+texture = ExtResource("2_ns5cc")
+hframes = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1168655171]
+position = Vector2(1.875, -1)
+shape = SubResource("RectangleShape2D_74bqr")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1861903174]
+zoom = Vector2(2, 2)
+position_smoothing_enabled = true
+rotation_smoothing_enabled = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=768929859]
+libraries/ = SubResource("AnimationLibrary_4ibc1")
